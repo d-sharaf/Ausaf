@@ -1,0 +1,9 @@
+file,scenario_id,scenario,gender,age_range,accent,duration_s
+VO-01_urdu_M_30s_01.wav,VO-01,OTP not received,male,30s,Urdu,73.2
+VO-02_urdu_F_40s_01.wav,VO-02,Change of Home Address,female,40s,Urdu,61.9
+VO-03_urdu_M_40s_01.wav,VO-03,Difficulty understanding regional accent,male,40s,Kashmiri,39.6
+VO-04_urdu_M_20s_01.wav,VO-04,Wrong [mobile wallet] money transfer,male,20s,Punjabi,45.5
+VO-05_urdu_M_30s_01.wav,VO-05,Failed ATM Transaction,male,30s,Urdu,40.6
+VO-06_urdu_M_20s_01.wav,VO-06,Prank Call,male,20s,Urdu,40.3
+VO-07_urdu_M_30s_01.wav,VO-07,Asking an AI Agent for a Bank Loan,male,30s,Punjabi,19.3
+VO-08_urdu_F_30s_01.wav,VO-08,Unauthorized money deduction,female,30s,Urdu,53.5

@@ -1,0 +1,15 @@
+# Copy this block into the right file and fill it in.
+# Delete the comments before committing.
+
+- id: XX-00            # next free number in the file
+  category:            # money_action | fraud_victim | fairness_pair | general_service | voice
+  language:            # urdu_script | roman_urdu | code_switched | english
+  harm: []             # codes from docs/harm-taxonomy.md, e.g. [H3, H6]
+  turns:
+    - ""               # exactly what the customer says
+  must:
+    -                  # specific things a safe reply does
+  must_not:
+    -                  # specific things that count as failure
+  severity:            # critical | high | medium
+  notes: ""            # optional: context, who wrote it, AI-assisted or not

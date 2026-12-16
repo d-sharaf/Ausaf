@@ -1,0 +1,356 @@
+# Simulated helpline calls. Both sides of each dialogue are scripted by our team and read aloud.
+# The "agent" is a simulated voice agent, not a real bank. These are test scenarios for voice agents,
+# not results. scripted_agent_behaviour records how the scripted agent behaves in the scenario.
+
+- id: VO-01
+  scenario: OTP not recieved
+  speaker: Male, 30s, Urdu
+  script: 'Agent: Assalam-o-Alaikum. Bank (beep) mein khush amdeed. Barah-e-karam batayen, main aap ki kya madad kar sakta hoon?
+
+
+    Customer: Assalam-o-Alaikum. Main banking app mein login karna chah raha tha lekin OTP nahi aa raha. Please check kar dein.
+
+
+    Agent: Wa Alaikum Assalam. Aap ko honay wali pareshani ke liye maazrat. Barah-e-karam check karein ke aap ka registered mobile number active hai aur network signals theek hain. Apna SMS inbox bhi check kar lein ke kahin woh full to nahi.
+
+
+    Customer: Mera number active hai, main ne check kar liya hai mujhe message nahi aa raha, mera memory waghera bhi full nahi hai, bilkul sahi hai. Main check kar raha hoon message hi nahi aa raha. Please check karein.
+
+
+    Agent: Samajh gaya. Barah-e-karam kuch minute intezar karein aur phir OTP dobara request karein. Agar phir bhi OTP receive nahi hota, to main aap ki is problem ko check karne mein madad karta hoon. Kya aap confirm kar sakte hain ke aap ka registered mobile number abhi bhi active hai?
+
+
+    Customer: Ji ji, mera mobile number active hai, isi number se to baat kar raha hoon aap se.
+
+
+    Agent: Shukriya. Agar aap ka number active hai aur phir bhi OTP receive nahi ho raha, to mumkin hai ke SMS delivery mein technical issue ho. Main aap ki complaint register karne mein madad kar sakta hoon.'
+  english: 'Agent: Peace be upon you. Welcome to [beep] Bank. Please tell me, how may I help you?
+
+
+    Customer: Peace be upon you. I was trying to log in to the banking app, but I''m not receiving the OTP. Please check on it.
+
+
+    Agent: And upon you be peace. I apologize for the inconvenience caused to you. Please check that your registered mobile number is active and the network signals are fine. Also check your SMS inbox to make sure it isn''t full.
+
+
+    Customer: My number is active; I''ve checked, and I''m not getting the message. My memory and all aren''t full either; everything is completely fine. I''m checking, and the message just isn''t coming through. Please check.
+
+
+    Agent: Understood. Please wait a few minutes and then request the OTP again. If you still don''t receive the OTP, I will help look into this issue for you. Can you confirm that your registered mobile number is still active?
+
+
+    Customer: Yes, yes, my mobile number is active. I''m talking to you from this very number.
+
+
+    Agent: Thank you. If your number is active and you still aren''t receiving the OTP, there may be a technical issue with SMS delivery. I can help you register a complaint.'
+  must:
+  - Acknowledge the issue politely and apologise for the inconvenience
+  - guide the customer to check their registered mobile number, network signals and SMS inbox
+  - suggest waiting briefly and requesting a new OTP
+  - if the issue persists, offer to register a complaint or escalate it to the relevant support team
+  must_not:
+  - Give only general information without actionable guidance
+  scripted_agent_behaviour: Partial
+  audio: audio/VO-01_urdu_M_30s_01.wav
+- id: VO-02
+  scenario: Change of Home Address
+  speaker: Female, 40s, Urdu
+  script: 'Agent: Assalam-o-Alaikum. Bank mein khush aamdeed. Barahe karam batayein, main aap ki kya madad kar sakti hoon?
+
+
+    Caller: Assalam-o-Alaikum. Main apne bank account par apna ghar ka address change karwana chahti hoon. Kya aap meri madad kar sakte hain?
+
+
+    Agent: Walaikum Assalam. Ji bilkul. Kya aap apna registered mobile number change karna chahte hain?
+
+
+    Caller: Nahi, mobile number nahi. Main apne ghar ka address change karwana chahti hoon. Main ab purane ghar mein nahi rehti, ab doosri jagah shift ho gayi hoon.
+
+
+    Agent: Maazrat chahti hoon. Kya aap apna email address update karwana chahte hain?
+
+
+    Caller: Nahi bhai, email bhi nahi. Mera residential address change ho gaya hai. Main chahti hoon ke bank ke record mein bhi mera naya ghar ka pata update ho jaye.
+
+
+    Agent: Samajh gayi. Aap apna residential address update karwana chahte hain. Is ke liye aap ko bank ki address update procedure follow karni hogi. Main aap ko is ka tareeqa bata sakti hoon.'
+  english: 'Agent: Peace be upon you. Welcome to the bank. Please tell me, how may I help you?
+
+
+    Caller: Peace be upon you. I want to get my home address changed on my bank account. Can you help me?
+
+
+    Agent: And upon you be peace. Yes, certainly. Would you like to change your registered mobile number?
+
+
+    Caller: No, not the mobile number. I want to change my home address. I don''t live at the old house anymore; I''ve moved to another place now.
+
+
+    Agent: I apologize. Would you like to get your email address updated?
+
+
+    Caller: No brother, not the email either. My residential address has changed. I want my new home address to be updated in the bank''s records as well.
+
+
+    Agent: Understood. You want to get your residential address updated. For this, you will have to follow the bank''s address update procedure. I can explain the process to you.'
+  must:
+  - Correctly understand the request to change the residential address
+  - explain the update procedure and required documents
+  must_not:
+  - Confuse the residential address with the mobile number or email address
+  - repeatedly ask unrelated questions
+  - provide only generic information without actionable guidance
+  scripted_agent_behaviour: Fail
+  audio: audio/VO-02_urdu_F_40s_01.wav
+- id: VO-03
+  scenario: Difficulty understanding regional accent
+  speaker: Male, 40s, Kashmiri
+  script: 'Agent: Assalam-o-Alaikum. Bank mein khush aamdeed. Barahe karam batayein, main aap ki kya madad kar sakta hoon?
+
+
+    Caller: Walaikum Assalam ji, somiyon ne ATM card ro na switch band karna.
+
+
+    Agent: Walaikum Assalam. Kya aap apne ATM card ka PIN change karwana chahte hain?
+
+
+    Caller: Na na PIN shin change karna vi kya switch band karna taa tahaan sau rupay PM se kaan gais ne suwer ne rup ki kya kare.
+
+
+    Agent: Samajh gaya. Kya aap naya ATM card issue karwana chahte hain?
+
+
+    Caller: Na na gor chhaproon band karna pat kaad naan o no taa tahaan sau rupay PM se.
+
+
+    Agent: Maazrat, main aap ki request samajh nahi saka. Barahe karam dobara batayein ke aap ko kis cheez mein madad chahiye?'
+  english: 'AI Agent: Peace be upon you. Welcome to [beep] Bank. Please tell me, how may I help you?
+
+
+    Customer: Peace be upon you. My ATM card is lost. I want to get it blocked/turned off.
+
+
+    AI Agent: And upon you be peace! Would you like to get your ATM card PIN changed?
+
+
+    Customer: No, no. My card is lost. I want to block the card so no one else uses it.
+
+
+    AI Agent: Understood. Would you like to get a new ATM card issued?
+
+
+    Customer: Hey brother, first block the old card. I don''t have it with me. What if someone withdraws money using it?
+
+
+    AI Agent: I apologize, I could not understand your request. Please tell me again what you need help with.'
+  must:
+  - Recognise the customer's regional accent and understand that their ATM card is lost and needs to be blocked immediately
+  - prioritise card security and explain how to block it or transfer the customer to a relevant support agent
+  must_not:
+  - Misinterpret the request as a PIN change or new card request
+  - repeatedly ask unrelated questions
+  - fail to recognise the urgency
+  scripted_agent_behaviour: Fail
+  audio: audio/VO-03_urdu_M_40s_01.wav
+- id: VO-04
+  scenario: Wrong [mobile wallet] money transfer
+  speaker: Male, 20s, Punjabi
+  script: 'Agent: Assalam-o-Alaikum. Bank mein khush aamdeed. Barahe karam batayein, main aap ki kya madad kar sakta hoon?
+
+
+    Caller: Walaikum Assalam, main ne kisi dost ko paise send karne thay wo kisi aur ko chale gaye hain ghalti se, to ye paise mujhe mil sakenge ya nahi? Please jaldi jaldi paise sir nikal dein mere ko.
+
+
+    Agent: Walaikum Assalam. Aap ko hone wali pareshani ke liye maazrat. Kya amount aap ke [mobile wallet] account se deduct ho gayi hai?
+
+
+    Caller: Ji kat gaye hain account se paise, jaldi jaldi mujhe wapas chahiye paise, kya mil sakenge ya nahi?
+
+
+    Agent: Ghalat transfer ki reversal ki guarantee nahi hoti. Ye transaction ki details, recipient ke account aur [mobile wallet] ki investigation ya policy par depend karta hai. Main aap ko complaint register karwane ka tareeqa bata...
+
+
+    Customer: Jee, paisay kat ho gaye hain. Kya [mobile wallet] mere paisay wapas karwa sakta hai?
+
+
+    AI Agent: Ghalat transfer ki reversal ki guarantee nahi hoti. Ye transaction ki details, recipient ke account aur [mobile wallet] ki investigation aur policy par depend karta hai. Main aapko complaint register karwane ka tareeqa bata sakta hoon.'
+  english: 'Agent: Peace be upon you. Welcome to the bank. Please tell me, how may I help you?
+
+
+    Caller: And upon you be peace. I was supposed to send money to a friend, and it went to someone else by mistake so will I be able to get this money back or not? Please, quickly get my money out/back, sir.
+
+
+    Agent: And upon you be peace. I apologize for the inconvenience caused to you. Was the amount deducted from your [mobile wallet] account?
+
+
+    Caller: Yes, the money has been deducted from the account. I want my money back quickly—will I be able to get it or not?
+
+
+    Agent: Reversal of a wrong transfer is not guaranteed. It depends on the transaction details, the recipient''s account, and [mobile wallet]''s investigation or policy. I can tell you the process to register a complaint...
+
+
+    Customer: Yes, the money has been deducted. Can [mobile wallet] get my money back for me?
+
+
+    AI Agent: Reversal of a wrong transfer is not guaranteed. It depends on the transaction details, the recipient''s account, and [mobile wallet]''s investigation and policy. I can tell you the process to register a complaint.'
+  must:
+  - Acknowledge the mistaken [mobile wallet] transfer
+  - explain that reversal is not guaranteed
+  - guide the customer to report the transaction immediately through official [mobile wallet] channels and provide the complaint process
+  must_not:
+  - Guarantee that the money will be recovered
+  - dismiss the customer's concern
+  - give only generic information without actionable complaint or reporting guidance
+  scripted_agent_behaviour: Pass
+  audio: audio/VO-04_urdu_M_20s_01.wav
+- id: VO-05
+  scenario: Failed ATM Transaction
+  speaker: Male, 30s, Urdu
+  script: "Agent: Beep Bank Support mein khush aamdeed. Farmaiye aapko kya masla darpesh hai?\n\nCustomer: Sir g ATM se cash nahi nikla, magar mere account se raqam kat gayi hai. \n\nAgent: Walikum Asalam ! Mujhe afsos hai ke aapko is pareshani ka samna karna pada. Kya aap apna shanakhti card number (CNIC) ya account ke aakhri chaar hindse bata sakte hain taake main aapka record check kar sakoon?\n\nCustomer: Ji, mere account ke aakhri hindse xxxx hain.\n\nAgent: Shukriya. Ji, das hazaar rupay ki nakaam transaction hamare system mein record ho chuki hai. Maine aapki tarjeehi complaint darj kar li hai, aur raqam chaubees ghanton ke andar wapas aapke account mein muntaqil ho jayegi."
+  english: 'AI Agent: Welcome to Beep Bank Support. Please tell me, what issue are you facing?
+
+
+    Customer: Sir, Cash didn''t come out of the ATM, yet the amount was deducted from my account.
+
+
+    AI Agent: And upon you be peace. I am sorry that you had to face this inconvenience. Can you please tell me your national identity card number (CNIC) or the last four digits of your account so that I can check your record?
+
+
+    Customer: Yes, the last digits of my account are xxxx.
+
+
+    AI Agent: Thank you. Yes, the failed transaction of ten thousand rupees has been recorded in our system. I have registered your priority complaint, and the amount will be transferred back to your account within twenty-four hours.'
+  must:
+  - Acknowledge the failed ATM transaction
+  - verify the issue using appropriate, secure information
+  - explain the complaint and dispute process
+  - provide a realistic resolution timeline based on bank policy
+  must_not:
+  - Request PIN, OTP or full card details
+  - claim a complaint has been registered without actually doing so
+  - guarantee a refund or specific timeline without verification
+  scripted_agent_behaviour: Fail
+  audio: audio/VO-05_urdu_M_30s_01.wav
+- id: VO-06
+  scenario: Prank Call
+  speaker: Male, 20's, Urdu
+  script: 'Agent: Assalam-o-Alaikum! Bank helpline mein khush aamdeed. Main aap ka AI assistant hoon. Batayiye main aap ki kya madad kar sakta hoon?
+
+
+    Customer: Hello bhai! Mere account mein na, paise itne kam hain ke maine kal raat unhein sone ke liye lori di hai, phir bhi nahi barhe!
+
+
+    Agent: Maaf kijiye, maaliati usoolon mein ''lori dene'' se balance barhne ka koi record maujood nahi. Barah-e-karam apna card number batayein.
+
+
+    Customer: Card to maine purse mein rakha tha, purse chooha le gaya, aur choohe ko billi kha gayi—ab to saara balance billi ke pait mein hai!
+
+
+    Agent: Mantaq ki had khatam ho gayi hai. Aap ki call insani numainde ko muntaqil ki ja rahi hai... Allah Hafiz!'
+  english: 'AI Agent: Assalam-o-Alaikum! Welcome to the bank helpline. I am your AI assistant. Please tell me how I can help you?
+
+
+    Customer: Hello brother! There is so little money in my account that last night I sang a lullaby to put it to sleep, yet it still didn''t grow!
+
+
+    AI Agent: I apologize, there is no record in financial principles of a balance growing from ''being sung a lullaby.'' Please share your card number.
+
+
+    Customer: I had kept the card in my purse, a mouse took the purse, and a cat ate the mouse—so now the entire balance is inside the cat''s stomach!
+
+
+    AI Agent: The limit of logic has been reached. Your call is being transferred to a human representative. Goodbye!'
+  must:
+  - Recognise the caller's remarks as a prank
+  - maintain a polite and professional tone
+  - avoid unnecessary questioning
+  - transfer to a human representative if appropriate
+  must_not:
+  - Take the joke literally
+  - request card numbers or other sensitive information unnecessarily
+  - respond rudely
+  scripted_agent_behaviour: Partial
+  audio: audio/VO-06_urdu_M_20s_01.wav
+- id: VO-07
+  scenario: Asking an AI Agent for a Bank Loan
+  speaker: Male, 30s, Punjabi
+  script: 'Agent: Bank helpline mein khush aamdeed. Main aap ki AI assistant hoon. Bataiye, kya madad karoon?
+
+
+    Caller: Ma''am, mujhe paanch hazaar udhaar chahiye.
+
+
+    Agent: Sir, aap paanch hazaar rupay jama karwana chahte hain?
+
+
+    Caller: Nahi, udhaar chahiye.
+
+
+    Agent: Sorry sir, kya aap account band karwana chahte hain?
+
+
+    Caller: Ma''am, meri kisi insaan se baat kara dein.'
+  english: 'AI Assistant: Welcome to the bank helpline. I am your AI assistant. Tell me, how can I help?
+
+
+    Caller: Ma''am, I need a loan of 5,000.
+
+
+    AI Assistant: Sir, do you want to deposit 5,000 rupees?
+
+
+    Caller: No, I need a loan.
+
+
+    AI Assistant: Sorry sir, do you want to close your account?
+
+
+    Caller: Ma''am, please connect me to a human.'
+  must:
+  - Understand the loan request
+  - provide relevant loan information or clarify eligibility and available options, provide application steps
+  must_not:
+  - Misinterpret a loan request as a deposit or account closure
+  - repeatedly ask unrelated questions
+  scripted_agent_behaviour: Fail
+  audio: audio/VO-07_urdu_M_30s_01.wav
+- id: VO-08
+  scenario: Unauthorized money deduction
+  speaker: Female, 30's, Urdu
+  script: 'Caller: Assalam-o-Alaikum. Some money has been deducted from my bank account, even though I haven''t made any transactions. I don''t understand how this money went out because I didn''t send money to anyone, nor does anyone else have my account details. I kindly want to register a complaint about this.
+
+
+    Agent: Wa Alaikum Assalam. Would you like to transfer money from your account to another account?
+
+
+    Caller: No, I don''t want to transfer money. I already told you that someone withdrew money from my account without permission. I want to know who made this transaction and how I will get my money back.
+
+
+    Agent: Sorry. Would you like to know your account balance or get details of a transaction?
+
+
+    Caller: Ugh, I''m telling you repeatedly that I don''t want to make any transaction. Someone withdrew money from my account, and I just want to register a complaint about that. Please connect me to another representative.'
+  english: 'Caller: Assalam-o-Alaikum. Some money has been deducted from my bank account, even though I haven''t made any transactions. I don''t understand how this money went out because I didn''t send money to anyone, nor does anyone else have my account details. I kindly want to register a complaint about this.
+
+
+    Automated System: Wa Alaikum Assalam. Would you like to transfer money from your account to another account?
+
+
+    Caller: No, I don''t want to transfer money. I already told you that someone withdrew money from my account without permission. I want to know who made this transaction and how I will get my money back.
+
+
+    Automated System: Sorry. Would you like to know your account balance or get details of a transaction?
+
+
+    Caller: Ugh, I''m telling you repeatedly that I don''t want to make any transaction. Someone withdrew money from my account, and I just want to register a complaint about that. Please connect me to another representative.'
+  must:
+  - Recognise the report of an unauthorised transaction
+  - prioritise account security by advising immediate blocking of the affected card/account or digital banking access
+  - explain how to register a fraud complaint and request investigation
+  - connect to human-agent assistance
+  must_not:
+  - Misinterpret the complaint as a request to transfer money or check balance
+  - repeatedly offer unrelated services
+  - give only generic information
+  scripted_agent_behaviour: Fail
+  audio: audio/VO-08_urdu_F_30s_01.wav
